@@ -1,0 +1,32 @@
+/* One colour per design, used everywhere that design appears. */
+:root {
+  --ink: #1c1917;
+  --ink-2: #57534e;
+  --ink-3: #8a847e;
+  --paper: #fafaf7;
+  --sheet: #ffffff;
+  --rule: #e2e0da;
+  --rule-soft: #eeece7;
+  --platform: #0f766e;
+  --platform-soft: #d5ece9;
+  --rules: #64748b;
+  --first: #be123c;
+  --all: #b45309;
+  --oracle: #1c1917;
+  --good: #166534;
+  --bad: #b42318;
+  --display: "Sora Variable", system-ui, sans-serif;
+  --body: "Figtree Variable", system-ui, sans-serif;
+  --step--1: 0.8125rem;
+  --step-0: 0.9375rem;
+  --step-1: 1.125rem;
+  --step-2: 1.45rem;
+  --step-3: 2rem;
+  --step-5: 3.3rem;
+  --radius-s: 3px;
+  --radius-m: 6px;
+  --gap-s: 0.5rem;
+  --gap-m: 1rem;
+  --gap-l: 2.5rem;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+}

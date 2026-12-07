@@ -1,0 +1,32 @@
+[project]
+name = "dde"
+version = "0.1.0"
+description = "Fight-or-accept decisions for payment disputes: win models, point-in-time features, value under ops capacity"
+requires-python = ">=3.11"
+dependencies = ["numpy>=2.0", "scikit-learn>=1.5", "pandas>=2.2", "fastapi>=0.110", "pydantic>=2.6", "uvicorn>=0.29", "joblib>=1.3", "threadpoolctl>=3"]
+
+[project.optional-dependencies]
+aws = ["boto3>=1.34"]
+tracking = ["mlflow-skinny>=2.14"]
+dev = ["pytest>=8", "httpx>=0.27", "ruff>=0.5", "duckdb>=1.0", "boto3>=1.34", "moto[sqs]>=5", "mlflow-skinny>=2.14", "pyyaml>=6"]
+
+[project.scripts]
+dde = "dde.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 160
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "UP", "SIM"]

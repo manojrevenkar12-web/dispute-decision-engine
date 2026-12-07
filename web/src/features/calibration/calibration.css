@@ -1,0 +1,7 @@
+.calib { display: grid; gap: var(--gap-s); align-content: start; }
+.calib__svg { width: 100%; max-width: 22rem; background: var(--sheet); border: 1px solid var(--rule); border-radius: var(--radius-m); }
+.calib__diag { stroke: var(--ink-3); stroke-dasharray: 3 3; }
+.calib__line { fill: none; stroke-width: 2; }
+.calib__tick { fill: var(--ink-3); font-size: 10px; }
+.calib__legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.2rem; color: var(--ink-2); }
+.calib__legend span { display: inline-block; width: 0.8rem; height: 3px; vertical-align: middle; margin-right: 0.3rem; }

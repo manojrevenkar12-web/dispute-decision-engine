@@ -1,0 +1,6 @@
+.claims { display: grid; gap: var(--gap-s); }
+.claims__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(24rem, 1fr)); gap: 0 var(--gap-l); }
+.claim { display: grid; grid-template-columns: 4rem 1fr; gap: var(--gap-s); padding: 0.45rem 0; border-bottom: 1px solid var(--rule-soft); }
+.claim__mark { font-weight: 650; font-size: var(--step--1); }
+.claim.held .claim__mark { color: var(--good); }
+.claim.missed .claim__mark { color: var(--bad); }

@@ -1,0 +1,121 @@
+{
+  "_comment": "A simulated acquirer's dispute book. Effects are on the log-odds of winning a fought dispute. The designs never read this file's truth fields (logit effects, hidden evidence quality, outcome delays by result, the drift).",
+  "weeks": 78,
+  "history_weeks": 26,
+  "disputes_per_week": 1500,
+  "merchants": 36,
+  "verticals": {
+    "travel": {
+      "share": 0.14,
+      "amount_eur": 420,
+      "delivery_proof": 0.85,
+      "friendly": 0.35
+    },
+    "digital_goods": {
+      "share": 0.18,
+      "amount_eur": 28,
+      "delivery_proof": 0.6,
+      "friendly": 0.55
+    },
+    "food_delivery": {
+      "share": 0.2,
+      "amount_eur": 34,
+      "delivery_proof": 0.7,
+      "friendly": 0.5
+    },
+    "subscriptions": {
+      "share": 0.18,
+      "amount_eur": 16,
+      "delivery_proof": 0.4,
+      "friendly": 0.6
+    },
+    "marketplace": {
+      "share": 0.18,
+      "amount_eur": 95,
+      "delivery_proof": 0.65,
+      "friendly": 0.4
+    },
+    "gaming": {
+      "share": 0.12,
+      "amount_eur": 14,
+      "delivery_proof": 0.5,
+      "friendly": 0.65
+    }
+  },
+  "categories": {
+    "fraudulent": {
+      "share": 0.3,
+      "base": -1.6
+    },
+    "unrecognized": {
+      "share": 0.12,
+      "base": -0.9
+    },
+    "product_service_not_received": {
+      "share": 0.18,
+      "base": -0.5
+    },
+    "not_as_described": {
+      "share": 0.12,
+      "base": -1.2
+    },
+    "canceled_recurring": {
+      "share": 0.12,
+      "base": -0.2
+    },
+    "credit_not_issued": {
+      "share": 0.1,
+      "base": -0.6
+    },
+    "duplicate": {
+      "share": 0.06,
+      "base": -0.4
+    }
+  },
+  "schemes": {
+    "visa": {
+      "share": 0.6,
+      "delay_win_days": 32,
+      "delay_loss_days": 55
+    },
+    "mastercard": {
+      "share": 0.33,
+      "delay_win_days": 38,
+      "delay_loss_days": 62
+    },
+    "amex": {
+      "share": 0.07,
+      "delay_win_days": 28,
+      "delay_loss_days": 45
+    }
+  },
+  "effects": {
+    "three_ds_fraud": 1.6,
+    "delivery_proof_not_received": 1.4,
+    "ce3_visa_fraud": 2.2,
+    "refund_issued_credit_or_duplicate": 2.4,
+    "customer_contacted": 0.4,
+    "friendly_prior_tx": 0.18,
+    "log_amount": -0.15,
+    "merchant_sd": 0.55,
+    "hidden_evidence_sd": 0.6
+  },
+  "rates": {
+    "three_ds": 0.35,
+    "refund_issued_given_credit_or_duplicate": 0.45,
+    "customer_contacted": 0.3,
+    "ce3_eligible_given_history": 0.55
+  },
+  "drift": {
+    "week": 58,
+    "category": "product_service_not_received",
+    "logit_shift": -1.5,
+    "_story": "Issuers stop accepting carrier tracking alone as proof of delivery"
+  },
+  "costs": {
+    "fight_eur": 12.0,
+    "minutes_per_fight": 20,
+    "capacity_share": 0.3,
+    "chargeback_fee_eur": 20.0
+  }
+}

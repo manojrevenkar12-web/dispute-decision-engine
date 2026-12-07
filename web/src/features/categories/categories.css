@@ -1,0 +1,2 @@
+.cats { display: grid; gap: var(--gap-s); align-content: start; }
+.cats__p { color: var(--platform); font-weight: 650; }

@@ -1,0 +1,15 @@
+.weekly { display: grid; gap: var(--gap-m); }
+.weekly__head { display: flex; justify-content: space-between; align-items: end; gap: var(--gap-m); flex-wrap: wrap; }
+.weekly__svg { width: 100%; height: auto; background: var(--sheet); border: 1px solid var(--rule); border-radius: var(--radius-m); }
+.weekly__grid { stroke: var(--rule-soft); }
+.weekly__tick { fill: var(--ink-3); font-size: 11px; }
+.weekly__drift { fill: var(--rule-soft); }
+.weekly__oracle { fill: none; stroke: var(--oracle); stroke-dasharray: 4 4; stroke-width: 1.25; }
+.weekly__line { fill: none; stroke-width: 1.75; }
+.weekly__line.is-platform { stroke-width: 2.75; }
+.weekly__legend { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--gap-m); color: var(--ink-2); flex-wrap: wrap; }
+.weekly__legend span { display: inline-block; width: 0.8rem; height: 3px; vertical-align: middle; margin-right: 0.3rem; }
+.segmented { display: inline-flex; border: 1px solid var(--rule); border-radius: var(--radius-m); background: var(--sheet); padding: 2px; }
+.segmented button { border: 0; background: transparent; padding: 0.3rem 0.8rem; border-radius: var(--radius-s); cursor: pointer; color: var(--ink-2); transition: background 150ms var(--ease-out), color 150ms var(--ease-out); }
+.segmented button[aria-pressed="true"] { background: var(--ink); color: var(--sheet); }
+@media (prefers-reduced-motion: reduce) { .segmented button { transition: none; } }

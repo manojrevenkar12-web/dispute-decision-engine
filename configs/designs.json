@@ -1,0 +1,20 @@
+{
+  "designs": {
+    "fight_all": {"policy": "fight_all", "notes": "Fight every dispute, first come first served, until the ops team is full."},
+    "reason_code_rules": {"policy": "rules", "notes": "Fight the reason codes the team usually wins (not received, cancelled recurring, credit not issued, duplicate); first come first served."},
+    "first_model": {
+      "decision": "threshold", "features": "leaky", "labels": "all_resolved", "calibrate": false, "rank": "fifo",
+      "notes": "A typical first model: fight when p(win) > 0.5, features joined as of training time, every resolved label, no calibration, first come first served."
+    },
+    "platform": {"notes": "Point-in-time features, matured labels only, calibrated, fight when p x amount beats the cost, highest expected value first when the team is full."}
+  },
+  "ablations": {
+    "threshold_not_value": {"decision": "threshold"},
+    "first_come_first_served": {"rank": "fifo"},
+    "leaky_features": {"features": "leaky"},
+    "all_resolved_labels": {"labels": "all_resolved"},
+    "no_customer_history": {"customer_history": false},
+    "no_calibration": {"calibrate": false},
+    "with_exploration": {"explore": 0.05}
+  }
+}

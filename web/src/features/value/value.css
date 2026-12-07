@@ -1,0 +1,17 @@
+.value { display: grid; gap: var(--gap-m); }
+.value__bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.3rem; }
+.value__row { display: grid; grid-template-columns: 10rem minmax(0, 1fr) 7rem 11rem; gap: var(--gap-m); align-items: center; padding: 0.55rem 0; border-bottom: 1px solid var(--rule); }
+.value__name { color: var(--ink-2); }
+.value__row.is-platform .value__name { color: var(--ink); font-weight: 650; }
+.value__track { position: relative; height: 1.6rem; background: var(--rule-soft); border-radius: var(--radius-s); }
+.value__fill { position: absolute; inset: 0; border-radius: var(--radius-s); }
+.value__oracle { position: absolute; top: -5px; bottom: -5px; width: 2px; margin-left: -1px; background: var(--oracle); }
+.value__num { text-align: right; }
+.value__num strong { font-family: var(--display); font-size: var(--step-2); font-weight: 650; }
+.value__share { text-align: right; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 760px) {
+  .value__row { grid-template-columns: 1fr auto; }
+  .value__track { grid-column: 1 / -1; order: 3; }
+  .value__share { grid-column: 1 / -1; text-align: left; order: 4; }
+}

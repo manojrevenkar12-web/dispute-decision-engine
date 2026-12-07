@@ -1,0 +1,51 @@
+# Databricks Asset Bundle: the feature build and the weekly retrain as jobs.
+# `databricks bundle validate -t dev` and `databricks bundle deploy -t dev` with a workspace profile.
+bundle:
+  name: dispute-decision-engine
+
+artifacts:
+  dde_wheel:
+    type: whl
+    build: python -m pip wheel --no-deps -w dist .
+    path: .
+
+variables:
+  catalog: {default: disputes_dev}
+  schema: {default: ml}
+
+resources:
+  jobs:
+    point_in_time_features:
+      name: dde-point-in-time-features
+      schedule: {quartz_cron_expression: "0 0 2 * * ?", timezone_id: Europe/Amsterdam}
+      tasks:
+        - task_key: build_features
+          spark_python_task:
+            python_file: jobs/build_features.py
+            parameters: ["--catalog", "${var.catalog}", "--schema", "${var.schema}"]
+          environment_key: default
+      environments:
+        - environment_key: default
+          spec: {client: "1", dependencies: ["./dist/*.whl"]}
+
+    weekly_retrain:
+      name: dde-weekly-retrain
+      schedule: {quartz_cron_expression: "0 0 4 ? * MON", timezone_id: Europe/Amsterdam}
+      tasks:
+        - task_key: train_and_gate
+          python_wheel_task:
+            package_name: dde
+            entry_point: dde
+            parameters: ["train"]
+          environment_key: default
+      environments:
+        - environment_key: default
+          spec: {client: "1", dependencies: ["./dist/*.whl"]}
+
+targets:
+  dev:
+    mode: development
+    default: true
+  prod:
+    mode: production
+    variables: {catalog: disputes, schema: ml}
