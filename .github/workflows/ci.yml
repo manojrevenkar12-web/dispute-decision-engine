@@ -1,0 +1,66 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    env:
+      MLFLOW_DISABLE_AGENT_HINT: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13", cache: pip }
+      - run: pip install -e ".[dev]"
+      - run: ruff check src tests && ruff format --check src tests
+      - run: pytest -q
+      - name: README and console data are generated, not hand-edited
+        run: cd src && python -m dde.cli readme && git diff --exit-code ../README.md ../web/public/data/report.json
+      - name: Held-out refuses a second run
+        run: cd src && ! python -m dde.cli heldout
+
+  reproduce-dev:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13", cache: pip }
+      - run: pip install -c constraints.txt -e .
+      - name: Dev study reproduces byte for byte
+        run: cd src && python -m dde.cli dev && git diff --exit-code ../results/dev.json
+
+  monitoring-rules:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: promtool
+        run: curl -sSL https://github.com/prometheus/prometheus/releases/download/v3.5.0/prometheus-3.5.0.linux-amd64.tar.gz | tar xz --strip-components=1 prometheus-3.5.0.linux-amd64/promtool
+      - run: cd deploy/monitoring && ../../promtool check rules rules.yml && ../../promtool test rules rules_test.yml
+
+  web:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: web } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: web/package-lock.json }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+  service-image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t dde .
+      - name: API decides, ingests events and exports metrics
+        run: |
+          docker run -d -p 8080:8080 dde
+          for i in $(seq 1 30); do curl -sf localhost:8080/health && break; sleep 2; done
+          curl -sf -X POST localhost:8080/v1/disputes/decide -H 'content-type: application/json' -d '{"dispute_id":"dsp_1","merchant_id":"m_1","merchant_vertical":"travel","category":"product_service_not_received","scheme":"visa","amount_minor":42000,"received_at":"2026-11-02T10:00:00Z","delivery_proof":true}' | tee out.json
+          grep -q '"decision":"fight"' out.json
+          curl -sf -X POST localhost:8080/v1/events -H 'content-type: application/json' -d '{"event_id":"e1","type":"dispute_won","merchant_id":"m_1","occurred_at":"2026-11-20T10:00:00Z"}' | grep -q '"applied":true'
+          curl -sf localhost:8080/metrics | grep -q 'dde_decisions_total{decision="fight"} 1'

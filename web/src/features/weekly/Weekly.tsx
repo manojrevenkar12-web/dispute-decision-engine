@@ -50,8 +50,8 @@ export function Weekly({ report }: { report: Report }) {
             </text>
           </g>
         ))}
-        {[0, Math.floor(weeks.length / 2), weeks.length - 1].map((i) => (
-          <text key={i} x={x(i)} y={H - 8} textAnchor="middle" className="weekly__tick">
+        {[0, Math.floor(weeks.length / 2), weeks.length - 1].map((i, k) => (
+          <text key={i} x={x(i)} y={H - 8} textAnchor={k === 0 ? "start" : k === 2 ? "end" : "middle"} className="weekly__tick">
             week {weeks[i]}
           </text>
         ))}

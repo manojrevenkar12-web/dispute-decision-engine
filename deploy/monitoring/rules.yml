@@ -1,0 +1,18 @@
+groups:
+  - name: dde
+    rules:
+      - record: dde:fight_share:ratio_1h
+        expr: sum(rate(dde_decisions_total{decision="fight"}[1h])) / sum(rate(dde_decisions_total[1h]))
+      - alert: DdeFightShareShift
+        expr: abs(dde:fight_share:ratio_1h - avg_over_time(dde:fight_share:ratio_1h[7d])) > 0.15
+        for: 2h
+        labels: {severity: ticket}
+        annotations:
+          summary: The share of disputes the model fights moved by more than 15 points against its weekly average
+          runbook: docs/RUNBOOK.md#early-win-shortfall
+      - alert: DdeDuplicateEventsSpike
+        expr: increase(dde_events_duplicate_total[15m]) > 500
+        labels: {severity: ticket}
+        annotations:
+          summary: Many replayed dispute events (consumer retry loop or a redelivery storm)
+          runbook: docs/RUNBOOK.md#queue-overflow

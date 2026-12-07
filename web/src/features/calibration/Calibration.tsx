@@ -18,7 +18,7 @@ export function Calibration({ report }: { report: Report }) {
         <line x1={s(0)} y1={sy(0)} x2={s(1)} y2={sy(1)} className="calib__diag" />
         {[0, 0.5, 1].map((t) => (
           <g key={t}>
-            <text x={s(t)} y={S - 14} textAnchor="middle" className="calib__tick">{Math.round(t * 100)}%</text>
+            <text x={s(t)} y={S - 14} textAnchor={t === 0 ? "start" : t === 1 ? "end" : "middle"} className="calib__tick">{Math.round(t * 100)}%</text>
             <text x={P - 6} y={sy(t) + 4} textAnchor="end" className="calib__tick">{Math.round(t * 100)}%</text>
           </g>
         ))}

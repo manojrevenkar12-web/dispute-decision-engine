@@ -1,0 +1,15 @@
+rule_files: [rules.yml]
+evaluation_interval: 1m
+tests:
+  - interval: 1m
+    input_series:
+      - series: 'dde_events_duplicate_total'
+        values: '0+100x20'
+    alert_rule_test:
+      - eval_time: 16m
+        alertname: DdeDuplicateEventsSpike
+        exp_alerts:
+          - exp_labels: {severity: ticket}
+            exp_annotations:
+              summary: Many replayed dispute events (consumer retry loop or a redelivery storm)
+              runbook: docs/RUNBOOK.md#queue-overflow
